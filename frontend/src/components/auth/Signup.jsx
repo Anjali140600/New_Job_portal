@@ -56,7 +56,7 @@ const Signup = () => {
             }
         } catch (error) {
             console.log(error);
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || 'Unable to reach the server. Please try again in a moment.');
         } finally{
             dispatch(setLoading(false));
         }
@@ -64,9 +64,9 @@ const Signup = () => {
 
     useEffect(()=>{
         if(user){
-            navigate("/signup");
+            navigate(user.role === 'admin' ? "/system-admin" : "/");
         }
-    },[])
+    },[user, navigate])
     return (
         <div>
             <Navbar />

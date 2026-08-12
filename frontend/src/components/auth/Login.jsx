@@ -43,16 +43,16 @@ const Login = () => {
             }
         } catch (error) {
             console.log(error);
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || 'Unable to reach the server. Please try again in a moment.');
         } finally {
             dispatch(setLoading(false));
         }
     }
     useEffect(()=>{
         if(user){
-            navigate("/login");
+            navigate(user.role === 'admin' ? "/system-admin" : "/");
         }
-    },[])
+    },[user, navigate])
     return (
         <div>
             <Navbar />
