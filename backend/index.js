@@ -10,8 +10,13 @@ import jobRoute from "./routes/job.route.js";
 import applicationRoute from "./routes/application.route.js";
 import adminRoute from "./routes/admin.route.js";
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
 dotenv.config({ path: [".env.local", ".env"] });
+
+// Your local network needs public DNS for MongoDB SRV records. Hosted platforms
+// such as Render should keep their platform-provided resolver.
+if (process.env.NODE_ENV !== "production") {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
 
 const app = express();
 const PORT = process.env.PORT || 8000;
