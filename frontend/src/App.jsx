@@ -4,7 +4,7 @@ import Login from './components/auth/Login';
 import Signup from './components/auth/Signup';
 import Jobs from "./components/Jobs";
 import Home from './components/Home';
-import Profile from './components/profile';
+import Profile from './components/Profile';
 import Browse from "./components/Browse";
 import JobDescription from './components/JobDescription.jsx';
 import CompanyCreate from './components/admin/CompanyCreate';
